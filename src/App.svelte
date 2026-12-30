@@ -1,12 +1,14 @@
 <script>
 /* eslint-env browser */
 import rarity from "./rarity.js";
+import {BUILD_DATE} from "rollup:meta";
 const storage = createStorage();
 const rarityNames = Object.keys(rarity);
 let selectedRarity = storage.get("selectedRarity", "iron");
 let goalLevel = Math.min(storage.get("goalLevel", 99), rarity[selectedRarity].length);
 const expUnits = {
-  "同階聖靈": 1000,
+  "不同階聖靈": 500,
+  "同階聖靈": 1250,
   "微金祝": 1750,
   "黑角": 3000,
   "小銀祝": 4000,
@@ -181,3 +183,4 @@ input[type=number] {
     <input id="custom" type="number" bind:value={custom} min="0">    
   </div>
 </fieldset>
+<footer>Last update: {BUILD_DATE.toString()}</footer>

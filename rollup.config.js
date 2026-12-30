@@ -32,9 +32,28 @@ export default {
 
 		// If we're building for production (npm run build
 		// instead of npm run dev), minify
-		production && terser()
+		production && terser(),
+		metaPlugin()
 	],
 	watch: {
 		clearScreen: false
 	}
 };
+
+function metaPlugin() {
+  return {
+    name: 'meta',
+    resolveId(source) {
+      if (source === 'rollup:meta') {
+	return source;
+      }
+      return null;
+    },
+    load(id) {
+      if (id === 'rollup:meta') {
+	return `export const BUILD_DATE = new Date(${Date.now()});`;
+      }
+      return null;
+    }
+  };
+}

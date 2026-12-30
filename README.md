@@ -15,6 +15,10 @@ Credit
 Changelog
 ---------
 
+* 2026.12.31
+
+  - Fix: exp 1000 -> 1250.
+
 * 2021.10.4
 
   - Change: update storage key, avoid app conflict.
